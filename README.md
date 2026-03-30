@@ -25,22 +25,7 @@ Mantem uma terceira estrutura distinta e organiza os contatos arquivados de form
 - Relatorios extras para compradores e arquivados
 
 ## Compilacao
-
-No PowerShell, rode:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-O script:
-
-- encontra o `gcc` automaticamente
-- usa `C:\msys64\mingw64\bin\gcc.exe` como fallback quando ele nao estiver no `PATH`
-- adiciona `C:\msys64\mingw64\bin` ao `PATH` da sessao quando necessario
-- ajusta `TEMP/TMP` para `.\output\tmp`, o que evita falhas de compilacao em alguns ambientes
-- gera o executavel `.\main.exe`
-
-Se quiser compilar manualmente, primeiro garanta que o `gcc` do MSYS2/MinGW esteja visivel na sessao:
+Garanta que o gcc será encontrado:
 
 ```powershell
 $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
@@ -49,9 +34,7 @@ $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
 Depois execute:
 
 ```powershell
-$env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
 gcc .\main.c .\utilitarios.c .\lista_espera.c .\fila_compradores.c .\pilha_arquivados.c .\sistema.c -o .\main.exe
-
 ```
 
 ## Execucao

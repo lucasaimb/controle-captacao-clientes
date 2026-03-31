@@ -5,7 +5,7 @@
 #include "utilitarios.h"
 
 void cadastrarCliente(ListaEspera *lista) {
-    ClienteBase cliente = cadastrarClienteBase();
+    Cliente cliente = lerDadosCliente();
     inserirOrdenadoEspera(lista, cliente);
     printf("Cliente cadastrado com sucesso.\n");
     imprimirSeparador();
@@ -29,7 +29,7 @@ static void relatorioListaAguardando(const ListaEspera *lista) {
 
     while (atual != NULL) {
         printf("[%d]\n", indice++);
-        imprimirClienteBase(&atual->cliente);
+        imprimirCliente(&atual->cliente);
         printf("Dias aguardando: %d\n", diasDesde(atual->cliente.dataCaptacao));
         imprimirSeparador();
         atual = atual->proximo;
@@ -66,7 +66,7 @@ static void relatorioArquivados(const PilhaArquivados *pilha) {
 
     while (atual != NULL) {
         printf("[%d]\n", indice++);
-        imprimirClienteBase(&atual->cliente);
+        imprimirCliente(&atual->cliente);
         imprimirSeparador();
         atual = atual->proximo;
     }
@@ -112,7 +112,7 @@ void menuRelatorios(const ListaEspera *lista,
 
 static void exibirClienteAtual(const NoEspera *atual) {
     imprimirTitulo("Cliente em atendimento");
-    imprimirClienteBase(&atual->cliente);
+    imprimirCliente(&atual->cliente);
     printf("Dias aguardando: %d\n", diasDesde(atual->cliente.dataCaptacao));
     imprimirSeparador();
 }
@@ -127,7 +127,7 @@ static void finalizarAtendimento(ListaEspera *lista,
     informarOpcaoEscolhida(comprou);
 
     if (comprou == 1) {
-        ClienteComprador comprador = coletarDadosComprador((*atual)->cliente);
+        Comprador comprador = coletarDadosComprador((*atual)->cliente);
         enfileirarComprador(fila, comprador);
         *atual = removerNoEspera(lista, *atual);
         printf("Cliente movido para a fila de compradores.\n");
@@ -158,7 +158,7 @@ void realizarContato(ListaEspera *lista,
                      PilhaArquivados *pilha) {
     NoEspera *atual;
     int opcao;
-    char nome[TAM_NOME];
+    char nome[100];
 
     if (lista->inicio == NULL) {
         printf("Nao ha clientes aguardando contato.\n");

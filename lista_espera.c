@@ -12,7 +12,7 @@ void inicializarListaEspera(ListaEspera *lista) {
     lista->tamanho = 0;
 }
 
-static NoEspera *criarNoEspera(ClienteBase cliente) {
+static NoEspera *criarNoEspera(Cliente cliente) {
     NoEspera *novo = (NoEspera *)malloc(sizeof(NoEspera));
     if (novo == NULL) {
         printf("Erro de memoria ao cadastrar cliente.\n");
@@ -25,7 +25,7 @@ static NoEspera *criarNoEspera(ClienteBase cliente) {
     return novo;
 }
 
-void inserirOrdenadoEspera(ListaEspera *lista, ClienteBase cliente) {
+void inserirOrdenadoEspera(ListaEspera *lista, Cliente cliente) {
     NoEspera *novo = criarNoEspera(cliente);
     NoEspera *atual = lista->inicio;
 

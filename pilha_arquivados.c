@@ -4,11 +4,11 @@
 #include <stdlib.h>
 
 void inicializarPilhaArquivados(PilhaArquivados *pilha) {
-    pilha->topo = NULL;         // Aqui a pilha é inicializada com topo nulo
-    pilha->tamanho = 0;         // e tamanho vazio
+    pilha->topo = NULL;
+    pilha->tamanho = 0;
 }
 
-void empilharArquivado(PilhaArquivados *pilha, ClienteBase cliente) {
+void empilharArquivado(PilhaArquivados *pilha, Cliente cliente) {
     NoPilha *novo = (NoPilha *)malloc(sizeof(NoPilha));
     if (novo == NULL) {
         printf("Erro de memoria ao arquivar cliente.\n");

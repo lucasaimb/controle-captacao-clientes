@@ -4,17 +4,17 @@
 #include "tipos.h"
 
 typedef struct NoPilha {
-    ClienteBase cliente; // Aqui é como se fosse o "Dado" da pilha
-    struct NoPilha *proximo; // O próximo nó da estrutura
+    Cliente cliente;
+    struct NoPilha *proximo;
 } NoPilha;
 
 typedef struct {
-    NoPilha *topo; // Estrutura da pilha montada em si contem um No de pilha que representa o topo
-    int tamanho; // E um tamanho da pilha
+    NoPilha *topo;
+    int tamanho;
 } PilhaArquivados;
 
 void inicializarPilhaArquivados(PilhaArquivados *pilha);
-void empilharArquivado(PilhaArquivados *pilha, ClienteBase cliente);
+void empilharArquivado(PilhaArquivados *pilha, Cliente cliente);
 void liberarPilhaArquivados(PilhaArquivados *pilha);
 
 #endif

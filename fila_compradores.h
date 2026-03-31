@@ -4,7 +4,7 @@
 #include "tipos.h"
 
 typedef struct NoFila {
-    ClienteComprador cliente;
+    Comprador cliente;
     struct NoFila *proximo;
 } NoFila;
 
@@ -15,7 +15,7 @@ typedef struct {
 } FilaCompradores;
 
 void inicializarFilaCompradores(FilaCompradores *fila);
-void enfileirarComprador(FilaCompradores *fila, ClienteComprador cliente);
+void enfileirarComprador(FilaCompradores *fila, Comprador cliente);
 void liberarFilaCompradores(FilaCompradores *fila);
 
 #endif

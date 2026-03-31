@@ -22,7 +22,7 @@ void lerLinha(const char *prompt, char *destino, size_t tamanho) {
 }
 
 int lerInteiro(const char *prompt) {
-    char buffer[BUFFER_INPUT];
+    char buffer[256];
     char *fim;
     long valor;
 
@@ -86,7 +86,7 @@ static int dataValida(Data data) {
 
 Data lerData(const char *descricao) {
     Data data;
-    char prompt[BUFFER_INPUT];
+    char prompt[256];
 
     while (1) {
         snprintf(prompt, sizeof(prompt), "%s (dd/mm/aaaa): ", descricao);
@@ -143,7 +143,7 @@ void imprimirData(Data data) {
     printf("%02d/%02d/%04d", data.dia, data.mes, data.ano);
 }
 
-void imprimirClienteBase(const ClienteBase *cliente) {
+void imprimirCliente(const Cliente *cliente) {
     printf("Nome: %s\n", cliente->nome);
     printf("Telefone: %s\n", cliente->telefone);
     printf("Email: %s\n", cliente->email);
@@ -152,23 +152,28 @@ void imprimirClienteBase(const ClienteBase *cliente) {
     printf("\n");
 }
 
-void imprimirComprador(const ClienteComprador *cliente) {
-    imprimirClienteBase(&cliente->base);
+void imprimirComprador(const Comprador *cliente) {
+    printf("Nome: %s\n", cliente->nome);
+    printf("Telefone: %s\n", cliente->telefone);
+    printf("Email: %s\n", cliente->email);
+    printf("Data de captacao: ");
+    imprimirData(cliente->dataCaptacao);
+    printf("\n");
     printf("Data de nascimento: ");
     imprimirData(cliente->dataNascimento);
     printf("\n");
     printf("CPF: %s\n", cliente->cpf);
     printf("Endereco: %s, %s, %s, %s - %s, CEP %s\n",
-           cliente->endereco.rua,
-           cliente->endereco.numero,
-           cliente->endereco.bairro,
-           cliente->endereco.cidade,
-           cliente->endereco.estado,
-           cliente->endereco.cep);
+           cliente->rua,
+           cliente->numero,
+           cliente->bairro,
+           cliente->cidade,
+           cliente->estado,
+           cliente->cep);
 }
 
-ClienteBase cadastrarClienteBase(void) {
-    ClienteBase cliente;
+Cliente lerDadosCliente(void) {
+    Cliente cliente;
 
     imprimirTitulo("Cadastro de Cliente");
     lerLinha("Nome: ", cliente.nome, sizeof(cliente.nome));
@@ -179,19 +184,22 @@ ClienteBase cadastrarClienteBase(void) {
     return cliente;
 }
 
-ClienteComprador coletarDadosComprador(ClienteBase base) {
-    ClienteComprador comprador;
+Comprador coletarDadosComprador(Cliente cliente) {
+    Comprador comprador;
 
-    comprador.base = base;
+    strcpy(comprador.nome, cliente.nome);
+    strcpy(comprador.telefone, cliente.telefone);
+    strcpy(comprador.email, cliente.email);
+    comprador.dataCaptacao = cliente.dataCaptacao;
 
     imprimirSubtitulo("Dados adicionais do comprador");
     comprador.dataNascimento = lerData("Data de nascimento");
-    lerLinha("Rua: ", comprador.endereco.rua, sizeof(comprador.endereco.rua));
-    lerLinha("Numero: ", comprador.endereco.numero, sizeof(comprador.endereco.numero));
-    lerLinha("Bairro: ", comprador.endereco.bairro, sizeof(comprador.endereco.bairro));
-    lerLinha("Cidade: ", comprador.endereco.cidade, sizeof(comprador.endereco.cidade));
-    lerLinha("Estado: ", comprador.endereco.estado, sizeof(comprador.endereco.estado));
-    lerLinha("CEP: ", comprador.endereco.cep, sizeof(comprador.endereco.cep));
+    lerLinha("Rua: ", comprador.rua, sizeof(comprador.rua));
+    lerLinha("Numero: ", comprador.numero, sizeof(comprador.numero));
+    lerLinha("Bairro: ", comprador.bairro, sizeof(comprador.bairro));
+    lerLinha("Cidade: ", comprador.cidade, sizeof(comprador.cidade));
+    lerLinha("Estado: ", comprador.estado, sizeof(comprador.estado));
+    lerLinha("CEP: ", comprador.cep, sizeof(comprador.cep));
     lerLinha("CPF: ", comprador.cpf, sizeof(comprador.cpf));
 
     return comprador;

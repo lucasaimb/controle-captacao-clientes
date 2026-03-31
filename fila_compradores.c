@@ -9,7 +9,7 @@ void inicializarFilaCompradores(FilaCompradores *fila) {
     fila->tamanho = 0;
 }
 
-void enfileirarComprador(FilaCompradores *fila, ClienteComprador cliente) {
+void enfileirarComprador(FilaCompradores *fila, Comprador cliente) {
     NoFila *novo = (NoFila *)malloc(sizeof(NoFila));
     if (novo == NULL) {
         printf("Erro de memoria ao registrar comprador.\n");

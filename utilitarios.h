@@ -15,9 +15,9 @@ Data lerData(const char *descricao);
 int compararDatas(Data a, Data b);
 int diasDesde(Data data);
 void imprimirData(Data data);
-void imprimirClienteBase(const ClienteBase *cliente);
-void imprimirComprador(const ClienteComprador *cliente);
-ClienteBase cadastrarClienteBase(void);
-ClienteComprador coletarDadosComprador(ClienteBase base);
+void imprimirCliente(const Cliente *cliente);
+void imprimirComprador(const Comprador *cliente);
+Cliente lerDadosCliente(void);
+Comprador coletarDadosComprador(Cliente cliente);
 
 #endif

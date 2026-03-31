@@ -37,8 +37,35 @@ Depois execute:
 gcc .\main.c .\utilitarios.c .\lista_espera.c .\fila_compradores.c .\pilha_arquivados.c .\sistema.c -o .\main.exe
 ```
 
+### Linux
+
+Se o `gcc` ainda nao estiver instalado:
+
+```bash
+sudo apt update
+sudo apt install build-essential
+```
+
+Depois compile com:
+
+```bash
+gcc ./main.c ./utilitarios.c ./lista_espera.c ./fila_compradores.c ./pilha_arquivados.c ./sistema.c -o ./main
+```
+
 ## Execucao
 
 ```powershell
 .\main.exe
 ```
+
+### Linux
+
+```bash
+./main
+```
+
+## Observacoes
+
+- No Windows, o executavel gerado sera `main.exe`.
+- No Linux, o executavel gerado sera `main`.
+
